@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from src.db.main import init_db
 from src.Healthcare.routes import api_router
 
 
@@ -9,6 +10,7 @@ from src.Healthcare.routes import api_router
 async def life_span(app: FastAPI):
     # start and shut down server safely
     print(f"server starting!")
+    await init_db()
     yield
     print("server stopped!")
 
