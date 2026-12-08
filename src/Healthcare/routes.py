@@ -13,17 +13,17 @@ async def root():
 
 
 @api_router.get("/patient/{patient_id}", status_code=status.HTTP_200_OK)
-async def get_onepatient_records(patient_id: int):
+async def get_onepatient(patient_id: int):
     return {"message": f"{patient_id} patient data will be displayed here"}
 
 
 @api_router.get("/patients", status_code=status.HTTP_200_OK)
-async def get_patients_records():
+async def get_patients():
     return {"message": "all patients data will be displayed here"}
 
 
 @api_router.post(
     "/patient", response_model=PatchPatient, status_code=status.HTTP_201_CREATED
 )
-async def create_patient_record():
+async def create_patient():
     pass
